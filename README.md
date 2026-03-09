@@ -1,6 +1,6 @@
-# Grafana Sales AI Kit
+# OneX AI Kit
 
-A GitHub Pages site listing AI coding skills, commands, and plugins for the Grafana Sales team — built for use with Claude Code, Cursor, and other AI coding tools.
+A GitHub Pages site listing AI coding skills, commands, and plugins — built for use with Claude Code, Cursor, and other AI coding tools.
 
 Live site: https://freemansf.github.io/grafana-sales-ai-kit/
 
