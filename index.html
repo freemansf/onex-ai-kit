@@ -13,8 +13,8 @@
 
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      background: #ffffff;
-      color: #111;
+      background: #0d0d0d;
+      color: #e8e8e8;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -24,7 +24,7 @@
     .site-header {
       padding: 48px 32px 32px;
       text-align: center;
-      border-bottom: 1px solid #e5e5e5;
+      border-bottom: 1px solid #2a2a2a;
     }
 
     .site-title {
@@ -35,7 +35,7 @@
     }
 
     .site-title .gray {
-      color: #666;
+      color: #aaa;
     }
 
     .site-title .orange {
@@ -45,7 +45,7 @@
     .site-subtitle {
       margin-top: 10px;
       font-size: 1rem;
-      color: #666;
+      color: #888;
     }
 
     /* ── Stats bar ── */
@@ -54,7 +54,7 @@
       justify-content: center;
       gap: 48px;
       padding: 28px 32px;
-      border-bottom: 1px solid #e5e5e5;
+      border-bottom: 1px solid #2a2a2a;
       flex-wrap: wrap;
     }
 
@@ -111,16 +111,16 @@
       padding: 12px 16px 12px 42px;
       font-size: 0.95rem;
       font-family: inherit;
-      border: 1.5px solid #ddd;
+      border: 1.5px solid #333;
       border-radius: 999px;
       outline: none;
       transition: border-color 0.15s;
-      color: #111;
-      background: #fff;
+      color: #e8e8e8;
+      background: #1a1a1a;
     }
 
     .search-input::placeholder {
-      color: #aaa;
+      color: #555;
     }
 
     .search-input:focus {
@@ -138,13 +138,13 @@
     .pill {
       padding: 5px 14px;
       border-radius: 999px;
-      border: 1.5px solid #ccc;
+      border: 1.5px solid #333;
       background: transparent;
       font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.04em;
       cursor: pointer;
-      color: #666;
+      color: #888;
       text-transform: uppercase;
       transition: border-color 0.15s, color 0.15s, background 0.15s;
       font-family: inherit;
@@ -158,7 +158,7 @@
     .pill.active {
       border-color: #F26722;
       color: #F26722;
-      background: #fff5ee;
+      background: rgba(242, 103, 34, 0.1);
     }
 
     /* ── Card grid ── */
@@ -184,9 +184,10 @@
 
     /* ── Card ── */
     .card {
-      border: 1.5px solid #e0e0e0;
+      border: 1.5px solid #2a2a2a;
       border-radius: 10px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      background: #1a1a1a;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -194,7 +195,7 @@
     }
 
     .card:hover {
-      box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+      box-shadow: 0 3px 12px rgba(242,103,34,0.15);
       border-color: #F26722;
     }
 
@@ -203,7 +204,7 @@
       align-items: center;
       gap: 8px;
       padding: 14px 16px 10px;
-      border-bottom: 1px solid #f0f0f0;
+      border-bottom: 1px solid #2a2a2a;
       flex-wrap: wrap;
     }
 
@@ -275,7 +276,7 @@
     .card-body {
       padding: 12px 16px;
       font-size: 0.875rem;
-      color: #444;
+      color: #aaa;
       line-height: 1.55;
       flex: 1;
     }
@@ -298,13 +299,13 @@
     }
 
     .badge-category {
-      background: #222;
-      color: #fff;
+      background: #333;
+      color: #e8e8e8;
     }
 
     .badge-type {
-      background: #f0f0f0;
-      color: #555;
+      background: #252525;
+      color: #777;
     }
 
     /* ── Empty state ── */
@@ -344,8 +345,8 @@
       text-align: center;
       padding: 20px 24px;
       font-size: 0.8rem;
-      color: #aaa;
-      border-top: 1px solid #e5e5e5;
+      color: #555;
+      border-top: 1px solid #2a2a2a;
     }
 
     .site-footer a {
