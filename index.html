@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grafana Sales AI Kit</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #ffffff;
+      color: #111;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    .site-header {
+      padding: 48px 32px 32px;
+      text-align: center;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .site-title {
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .site-title .gray {
+      color: #666;
+    }
+
+    .site-title .orange {
+      color: #F26722;
+    }
+
+    .site-subtitle {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: #666;
+    }
+
+    /* ── Stats bar ── */
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      padding: 28px 32px;
+      border-bottom: 1px solid #e5e5e5;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      display: block;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #F26722;
+      line-height: 1;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #999;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    /* ── Main content ── */
+    .main {
+      flex: 1;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+
+    /* ── Search ── */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: #aaa;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      border: 1.5px solid #ddd;
+      border-radius: 999px;
+      outline: none;
+      transition: border-color 0.15s;
+      color: #111;
+      background: #fff;
+    }
+
+    .search-input::placeholder {
+      color: #aaa;
+    }
+
+    .search-input:focus {
+      border-color: #F26722;
+    }
+
+    /* ── Category pills ── */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .pill {
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #ccc;
+      background: transparent;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      color: #666;
+      text-transform: uppercase;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+      font-family: inherit;
+    }
+
+    .pill:hover {
+      border-color: #F26722;
+      color: #F26722;
+    }
+
+    .pill.active {
+      border-color: #F26722;
+      color: #F26722;
+      background: #fff5ee;
+    }
+
+    /* ── Card grid ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 700px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-bar {
+        gap: 28px;
+      }
+
+      .site-title {
+        font-size: 1.9rem;
+      }
+    }
+
+    /* ── Card ── */
+    .card {
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+
+    .card:hover {
+      box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+      border-color: #F26722;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid #f0f0f0;
+      flex-wrap: wrap;
+    }
+
+    .card-name {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #F26722;
+      flex: 1;
+      min-width: 0;
+      word-break: break-all;
+    }
+
+    .card-link-icon {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 2px;
+      color: #aaa;
+      display: flex;
+      align-items: center;
+      transition: color 0.15s;
+      flex-shrink: 0;
+    }
+
+    .card-link-icon:hover {
+      color: #F26722;
+    }
+
+    .card-link-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .btn-install {
+      padding: 4px 12px;
+      border: 1.5px solid #F26722;
+      border-radius: 5px;
+      background: transparent;
+      color: #F26722;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .btn-install:hover {
+      background: #F26722;
+      color: #fff;
+    }
+
+    .link-source {
+      font-size: 0.78rem;
+      color: #888;
+      text-decoration: none;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .link-source:hover {
+      color: #F26722;
+      text-decoration: underline;
+    }
+
+    .card-body {
+      padding: 12px 16px;
+      font-size: 0.875rem;
+      color: #444;
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .card-footer {
+      padding: 10px 16px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .badge-category {
+      background: #222;
+      color: #fff;
+    }
+
+    .badge-type {
+      background: #f0f0f0;
+      color: #555;
+    }
+
+    /* ── Empty state ── */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: #aaa;
+      font-size: 0.95rem;
+    }
+
+    /* ── Clipboard toast ── */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #222;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 1000;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      text-align: center;
+      padding: 20px 24px;
+      font-size: 0.8rem;
+      color: #aaa;
+      border-top: 1px solid #e5e5e5;
+    }
+
+    .site-footer a {
+      color: #F26722;
+      text-decoration: none;
+    }
+
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <h1 class="site-title">
+      <span class="gray">Grafana</span> <span class="orange">Sales AI Kit</span>
+    </h1>
+    <p class="site-subtitle">Browse skills, commands, and plugins for Claude Code, Cursor, and other AI coding tools.</p>
+  </header>
+
+  <div class="stats-bar" id="stats-bar">
+    <div class="stat">
+      <span class="stat-number" id="stat-plugins">0</span>
+      <span class="stat-label">Plugins</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number" id="stat-skills">0</span>
+      <span class="stat-label">Skills</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number" id="stat-commands">0</span>
+      <span class="stat-label">Commands</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number" id="stat-agents">0</span>
+      <span class="stat-label">Agents</span>
+    </div>
+  </div>
+
+  <main class="main">
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="8.5" cy="8.5" r="5.5"/>
+        <line x1="13" y1="13" x2="18" y2="18"/>
+      </svg>
+      <input
+        type="search"
+        class="search-input"
+        id="search-input"
+        placeholder="Search skills, commands, plugins..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </div>
+
+    <div class="filter-pills" id="filter-pills"></div>
+
+    <div class="card-grid" id="card-grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    Generated from <a href="https://github.com/freemansf/grafana-rfp-tools" target="_blank" rel="noopener">freemansf/grafana-rfp-tools</a>
+    &middot; Powered by the <a href="https://github.com/anthropics/claude-code" target="_blank" rel="noopener">Agent Skills</a> standard
+  </footer>
+
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script>
+    (async () => {
+      // ── Load data ──────────────────────────────────────────────────
+      let skills = [];
+      try {
+        const res = await fetch('skills.json');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        skills = await res.json();
+      } catch (err) {
+        console.error('Failed to load skills.json:', err);
+      }
+
+      // ── Stats ──────────────────────────────────────────────────────
+      const countByType = (type) => skills.filter(s => s.types && s.types.includes(type)).length;
+      document.getElementById('stat-plugins').textContent = 0;
+      document.getElementById('stat-skills').textContent = countByType('USER-INVOCABLE');
+      document.getElementById('stat-commands').textContent = countByType('COMMAND');
+      document.getElementById('stat-agents').textContent = 0;
+
+      // ── Category pills ─────────────────────────────────────────────
+      const categories = ['ALL', ...new Set(skills.map(s => s.category).filter(Boolean))];
+      let activeCategory = 'ALL';
+
+      const pillsEl = document.getElementById('filter-pills');
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'pill' + (cat === 'ALL' ? ' active' : '');
+        btn.textContent = cat;
+        btn.dataset.cat = cat;
+        btn.addEventListener('click', () => {
+          activeCategory = cat;
+          document.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p.dataset.cat === cat));
+          renderCards();
+        });
+        pillsEl.appendChild(btn);
+      });
+
+      // ── Search ─────────────────────────────────────────────────────
+      const searchInput = document.getElementById('search-input');
+      searchInput.addEventListener('input', renderCards);
+
+      // ── Toast ──────────────────────────────────────────────────────
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+      }
+
+      // ── Card rendering ─────────────────────────────────────────────
+      const gridEl = document.getElementById('card-grid');
+
+      function buildCard(skill) {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        // Header
+        const header = document.createElement('div');
+        header.className = 'card-header';
+
+        const nameEl = document.createElement('span');
+        nameEl.className = 'card-name';
+        nameEl.textContent = skill.name;
+
+        const linkBtn = document.createElement('button');
+        linkBtn.className = 'card-link-icon';
+        linkBtn.title = 'Copy install URL';
+        linkBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+        </svg>`;
+        linkBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText(skill.installUrl || '').then(() => {
+            showToast('Copied to clipboard');
+          }).catch(() => {
+            showToast('Copy failed');
+          });
+        });
+
+        const installBtn = document.createElement('a');
+        installBtn.className = 'btn-install';
+        installBtn.textContent = 'install';
+        installBtn.href = skill.installUrl || '#';
+        installBtn.target = '_blank';
+        installBtn.rel = 'noopener';
+
+        const sourceLink = document.createElement('a');
+        sourceLink.className = 'link-source';
+        sourceLink.textContent = 'source';
+        sourceLink.href = skill.sourceUrl || '#';
+        sourceLink.target = '_blank';
+        sourceLink.rel = 'noopener';
+
+        header.appendChild(nameEl);
+        header.appendChild(linkBtn);
+        header.appendChild(installBtn);
+        header.appendChild(sourceLink);
+
+        // Body
+        const body = document.createElement('div');
+        body.className = 'card-body';
+        body.textContent = skill.description || '';
+
+        // Footer
+        const footer = document.createElement('div');
+        footer.className = 'card-footer';
+
+        if (skill.category) {
+          const catBadge = document.createElement('span');
+          catBadge.className = 'badge badge-category';
+          catBadge.textContent = skill.category;
+          footer.appendChild(catBadge);
+        }
+
+        (skill.types || []).forEach(type => {
+          const typeBadge = document.createElement('span');
+          typeBadge.className = 'badge badge-type';
+          typeBadge.textContent = type;
+          footer.appendChild(typeBadge);
+        });
+
+        card.appendChild(header);
+        card.appendChild(body);
+        card.appendChild(footer);
+        return card;
+      }
+
+      function renderCards() {
+        const query = searchInput.value.trim().toLowerCase();
+
+        const filtered = skills.filter(skill => {
+          const matchesCategory =
+            activeCategory === 'ALL' || skill.category === activeCategory;
+
+          const matchesSearch =
+            !query ||
+            (skill.name || '').toLowerCase().includes(query) ||
+            (skill.description || '').toLowerCase().includes(query);
+
+          return matchesCategory && matchesSearch;
+        });
+
+        gridEl.innerHTML = '';
+
+        if (filtered.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = 'No skills match your search.';
+          gridEl.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach(skill => gridEl.appendChild(buildCard(skill)));
+      }
+
+      // Initial render
+      renderCards();
+    })();
+  </script>
+</body>
+</html>

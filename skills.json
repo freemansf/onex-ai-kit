@@ -1,0 +1,10 @@
+[
+  {
+    "name": "rfp",
+    "description": "Automates first-draft RFP responses using the Grafana Assistant CLI. Answers technical questions section-by-section, flags compliance/legal/commercial sections for human review, and runs a QC checklist to catch known AI errors before submission.",
+    "category": "grafana-sales",
+    "types": ["USER-INVOCABLE"],
+    "installUrl": "https://github.com/freemansf/grafana-rfp-tools",
+    "sourceUrl": "https://github.com/freemansf/grafana-rfp-tools/blob/master/.claude/commands/rfp.md"
+  }
+]
